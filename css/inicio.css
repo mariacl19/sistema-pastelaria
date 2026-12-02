@@ -1,0 +1,275 @@
+
+/* TELA INICIAL */
+
+.inicio {
+    min-width: 0;
+}
+
+/* CABEÇALHO */
+
+.inicio-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.inicio-subtitulo {
+    color: #e97925;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.inicio-cabecalho h1 {
+    color: #4b2424;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.inicio-descricao {
+    color: #777;
+    font-size: 15px;
+}
+
+.inicio-icone {
+    width: 75px;
+    height: 75px;
+    background: #fff0e3;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+}
+
+/* DESTAQUE */
+
+.inicio-destaque {
+    background: linear-gradient(120deg, #4b2424, #713a2c);
+    border-radius: 16px;
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 35px;
+    overflow: hidden;
+}
+
+.destaque-legenda {
+    color: #ffbd83;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.inicio-destaque h2 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.inicio-destaque p {
+    color: #f2dddd;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 470px;
+    margin-bottom: 22px;
+}
+
+.inicio-botao {
+    display: inline-block;
+    background: #e97925;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.inicio-botao:hover {
+    background: #c85d12;
+}
+
+.destaque-ilustracao {
+    font-size: 100px;
+    opacity: 0.9;
+    margin-right: 25px;
+}
+
+/* ACESSO RÁPIDO */
+
+.inicio-secao {
+    margin-bottom: 30px;
+}
+
+.inicio-titulo-secao {
+    margin-bottom: 18px;
+}
+
+.inicio-titulo-secao h2 {
+    color: #4b2424;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.inicio-titulo-secao p {
+    color: #888;
+    font-size: 14px;
+}
+
+.inicio-cartoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.inicio-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    position: relative;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #f0e3da;
+    box-shadow: 0 3px 12px rgba(75, 36, 36, 0.05);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.inicio-card:hover {
+    transform: translateY(-4px);
+    border-color: #e97925;
+    box-shadow: 0 5px 15px rgba(75, 36, 36, 0.10);
+}
+
+.card-icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.card-icone.laranja {
+    background: #fff0e3;
+}
+
+.card-icone.marrom {
+    background: #f1e6e2;
+}
+
+.card-icone.amarelo {
+    background: #fff4d9;
+}
+
+.inicio-card h3 {
+    color: #4b2424;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.inicio-card p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.card-seta {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    color: #e97925;
+    font-size: 22px;
+}
+
+/* RODAPÉ */
+
+.inicio-rodape {
+    border-top: 1px solid #eee0d6;
+    padding-top: 18px;
+    margin-top: 35px;
+}
+
+.inicio-rodape p {
+    color: #999;
+    font-size: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+
+    .inicio-cartoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .inicio-cabecalho h1 {
+        font-size: 25px;
+    }
+
+    .inicio-destaque {
+        padding: 25px;
+    }
+
+    .destaque-ilustracao {
+        font-size: 70px;
+        margin-right: 0;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .inicio-cartoes {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio-cabecalho {
+        align-items: flex-start;
+    }
+
+    .inicio-icone {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+        flex-shrink: 0;
+    }
+
+    .inicio-cabecalho h1 {
+        font-size: 22px;
+    }
+
+    .inicio-descricao {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .inicio-destaque {
+        padding: 22px;
+    }
+
+    .inicio-destaque h2 {
+        font-size: 22px;
+    }
+
+    .inicio-destaque p {
+        font-size: 13px;
+    }
+
+    .destaque-ilustracao {
+        display: none;
+    }
+
+}
