@@ -1,0 +1,316 @@
+.filtro-status {
+    background-color: #ffffff;
+    border: 2px solid #f5b971;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    cursor: pointer;
+}
+
+.filtro-status:focus {
+    border-color: #e97925;
+}
+
+/* Divide a área em duas colunas: lista (esquerda) e detalhe (direita) */
+.layout-cozinha {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+/* =========================================
+   LISTA DE PEDIDOS
+========================================= */
+.lista-pedidos {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.lista-vazia {
+    color: #888;
+    font-size: 15px;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* Card de cada pedido (mesmo visual dos cards de produto) */
+.pedido-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pedido-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.pedido-card.selecionado {
+    border-color: #e97925;
+    background-color: #fff0e3;
+}
+
+.pedido-info {
+    width: 120px;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: #777;
+    line-height: 1.5;
+}
+
+.pedido-info strong {
+    display: block;
+    font-size: 17px;
+    color: #333;
+}
+
+.pedido-itens {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =========================================
+   ETIQUETAS DE STATUS
+========================================= */
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-pendente {
+    background-color: #fff3c4;
+    color: #8a6400;
+}
+
+.status-em-preparo {
+    background-color: #fde0c8;
+    color: #c85d12;
+}
+
+.status-pronto {
+    background-color: #d9f2dc;
+    color: #2e7d32;
+}
+
+.status-entregue {
+    background-color: #eeeeee;
+    color: #777;
+}
+
+/* =========================================
+   PAINEL DE DETALHES (mesmo estilo do painel do Novo Pedido)
+========================================= */
+.painel-detalhe {
+    width: 360px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: sticky;
+    top: 24px;
+}
+
+.detalhe-vazio {
+    color: #888;
+    font-size: 14px;
+    text-align: center;
+    padding: 40px 24px;
+}
+
+/* Cabeçalho marrom, mesma cor do menu lateral */
+.detalhe-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: #4b2424;
+    color: #ffffff;
+    padding: 20px 24px;
+}
+
+.detalhe-topo h2 {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.detalhe-topo small {
+    font-size: 13px;
+    color: #f5d9c4;
+}
+
+.detalhe-corpo {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detalhe-titulo {
+    font-size: 14px;
+    font-weight: bold;
+    color: #1f1f1f;
+}
+
+.detalhe-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Linha de item (mesma cor dos itens do Novo Pedido) */
+.detalhe-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: #f3e9e4;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2b1d16;
+}
+
+.detalhe-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detalhe-total span {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.detalhe-total strong {
+    font-size: 24px;
+    font-weight: 800;
+    color: #eb8433;
+}
+
+.detalhe-obs {
+    background-color: #fff0e3;
+    border-left: 4px solid #e97925;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   BOTÕES DO DETALHE
+========================================= */
+.detalhe-botoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.detalhe-botoes-linha {
+    display: flex;
+    gap: 10px;
+}
+
+.detalhe-botoes button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Botão principal laranja (igual ao "Enviar Pedido") */
+.botao-principal {
+    background-color: #eb8433;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(235, 132, 51, 0.35);
+}
+
+.botao-principal:hover {
+    background-color: #d97324;
+}
+
+/* Botão cinza (igual ao "Cancelar" do cadastro de produto) */
+.botao-secundario {
+    background-color: #eeeeee;
+    color: #555;
+}
+
+.botao-secundario:hover {
+    background-color: #e0e0e0;
+}
+
+/* Botão vermelho (igual ao botão de remover item) */
+.botao-perigo {
+    background-color: #c93b2b;
+    color: #ffffff;
+}
+
+.botao-perigo:hover {
+    background-color: #a82e20;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+@media (max-width: 1000px) {
+
+    .layout-cozinha {
+        flex-direction: column-reverse;
+    }
+
+    .painel-detalhe {
+        width: 100%;
+        position: static;
+    }
+
+    .lista-pedidos {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .pedido-card {
+        flex-wrap: wrap;
+    }
+
+    .pedido-info {
+        width: auto;
+        flex: 1;
+    }
+
+    .pedido-itens {
+        flex-basis: 100%;
+        order: 3;
+    }
+
+    .filtro-status {
+        width: 100%;
+    }
+}

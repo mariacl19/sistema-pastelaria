@@ -1,90 +1,78 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pastelaria Teleférico da Marli</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Pedidos da Cozinha | Pastelaria da Marli</title>
+
+    <!-- CSS geral (menu, cores e fontes iguais às outras páginas) -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- CSS só da tela da cozinha -->
+    <link rel="stylesheet" href="../css/cozinha.css">
 </head>
+
 <body>
 
-    <!-- MENU LATERAL -->
-    <div class="menu">
-        <div class="logo">
-            <p>Pastelaria</p>
-            <h2>Teleférico</h2>
-            <p>da Marli</p>
-        </div>
+    <div class="container">
 
-        <button class="item-menu" id="btn-inicio" onclick="mostrarTela('inicio')">🏠 Início</button>
-        <button class="item-menu" id="btn-novo" onclick="mostrarTela('novo')">🧾 Novo Pedido</button>
-        <button class="item-menu ativo" id="btn-cozinha" onclick="mostrarTela('cozinha')">👨‍🍳 Pedidos da Cozinha</button>
-        <button class="item-menu" id="btn-produtos" onclick="mostrarTela('produtos')">📦 Produtos</button>
-        <button class="item-menu sair" onclick="sair()">🚪 Sair</button>
-    </div>
-
-    <!-- CONTEUDO -->
-    <div class="conteudo">
-
-        <!-- TELA INICIO -->
-        <div class="tela" id="tela-inicio">
-            <h1>Olá, Marli!</h1>
-            <div class="cards">
-                <div class="card-numero">
-                    <h2 id="total-preparo">0</h2>
-                    <p>Em preparo</p>
-                </div>
-                <div class="card-numero">
-                    <h2 id="total-pronto">0</h2>
-                    <p>Prontos</p>
-                </div>
-                <div class="card-numero">
-                    <h2 id="total-entregue">0</h2>
-                    <p>Entregues</p>
-                </div>
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img
+                    src="../img/Login.png"
+                    alt="Logo da Pastelaria da Marli"
+                    class="logo"
+                >
             </div>
-        </div>
 
-        <!-- TELA NOVO PEDIDO (simples) -->
-        <div class="tela" id="tela-novo">
-            <h1>Novo Pedido</h1>
-            <p>Tela em construção.</p>
-        </div>
+            <nav class="menu">
+                <a href="inicio.html">Início</a>
+                <a href="novopedido.html">Novo Pedido</a>
+                <a href="cozinha.html" class="ativo">Pedidos da Cozinha</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="login.html" id="sair">Sair</a>
+            </nav>
+        </aside>
 
-        <!-- TELA PRODUTOS (simples) -->
-        <div class="tela" id="tela-produtos">
-            <h1>Produtos</h1>
-            <p>Tela em construção.</p>
-        </div>
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main">
 
-        <!-- TELA COZINHA (principal) -->
-        <div class="tela" id="tela-cozinha">
-            <div class="cozinha">
+            <header class="topo">
+                <h1>Pedidos da Cozinha</h1>
 
-                <!-- Lista de pedidos -->
-                <div class="caixa lista">
-                    <div class="topo-lista">
-                        <h2>☰ Pedidos</h2>
-                        <select id="filtro" onchange="mostrarPedidos()">
-                            <option value="Todos">Todos os status</option>
-                            <option value="Em Preparo">Em Preparo</option>
-                            <option value="Pronto">Pronto</option>
-                            <option value="Entregue">Entregue</option>
-                        </select>
-                    </div>
-                    <div id="lista-pedidos"></div>
-                </div>
+                <select id="filtro" class="filtro-status">
+                    <option value="Todos">Todos os status</option>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Em Preparo">Em Preparo</option>
+                    <option value="Pronto">Pronto</option>
+                    <option value="Entregue">Entregue</option>
+                </select>
+            </header>
 
-                <!-- Detalhes do pedido -->
-                <div class="caixa detalhe" id="detalhe-pedido">
-                    <p class="vazio">Clique em um pedido para ver os detalhes.</p>
-                </div>
+            <div class="layout-cozinha">
+
+                <!-- LISTA DE PEDIDOS -->
+                <section class="lista-pedidos" id="lista-pedidos">
+                    <!-- Preenchido via JS -->
+                </section>
+
+                <!-- DETALHES DO PEDIDO SELECIONADO -->
+                <aside class="painel-detalhe" id="detalhe-pedido">
+                    <p class="detalhe-vazio">Clique em um pedido para ver os detalhes.</p>
+                </aside>
 
             </div>
-        </div>
+
+        </main>
 
     </div>
 
-    <script src="script.js"></script>
+    <!-- ARQUIVOS JAVASCRIPT -->
+    <script src="../js/dados.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/cozinha.js"></script>
+
 </body>
+
 </html>

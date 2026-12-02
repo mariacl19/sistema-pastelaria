@@ -1,84 +1,128 @@
-// ===== LISTA DE PEDIDOS (dados de exemplo) =====
-let pedidos = [
+const CHAVE_PEDIDOS = "pedidos";
+
+// Ordem dos status: cada botão principal leva o pedido para o próximo.
+const PROXIMO_STATUS = {
+    "Pendente": "Em Preparo",
+    "Em Preparo": "Pronto",
+    "Pronto": "Entregue"
+};
+
+// Texto do botão principal para cada status.
+const TEXTO_BOTAO = {
+    "Pendente": "▶ Iniciar Preparo",
+    "Em Preparo": "✔ Marcar como Pronto",
+    "Pronto": "✔ Marcar como Entregue"
+};
+
+const listaPedidos = document.getElementById("lista-pedidos");
+const detalhePedido = document.getElementById("detalhe-pedido");
+const filtroStatus = document.getElementById("filtro");
+
+// Guarda o número do pedido que está aberto no painel da direita.
+let pedidoAberto = null;
+
+
+// ========================================
+// PEDIDOS DE EXEMPLO
+// (usados só na primeira vez, quando ainda
+// não existe nenhum pedido salvo)
+// ========================================
+
+function horarioDeHoje(hora, minuto) {
+    const data = new Date();
+    data.setHours(hora, minuto, 0, 0);
+    return data.toISOString();
+}
+
+const pedidosIniciais = [
     {
-        numero: 15, mesa: 3, horario: "14:36", status: "Em Preparo", obs: "Sem cebola",
+        id: 1, numero: 1, cliente: "João", mesa: "2", status: "Entregue",
+        observacoes: "", data: horarioDeHoje(14, 30),
         itens: [
-            { nome: "Pastel de Queijo", preco: 12, qtd: 2 },
-            { nome: "Caldo de Cana", preco: 7, qtd: 1 }
+            { id: "2", nome: "Pastel de queijo", preco: 10, quantidade: 1 },
+            { id: "4", nome: "Refrigerante lata", preco: 6, quantidade: 1 }
         ]
     },
     {
-        numero: 14, mesa: 1, horario: "14:34", status: "Pronto", obs: "",
+        id: 2, numero: 2, cliente: "Ana", mesa: "4", status: "Pronto",
+        observacoes: "Bem passado", data: horarioDeHoje(14, 34),
         itens: [
-            { nome: "Pastel de Carne", preco: 12, qtd: 1 },
-            { nome: "Refrigerante", preco: 6, qtd: 1 }
+            { id: "3", nome: "Pastel de frango", preco: 12, quantidade: 1 },
+            { id: "4", nome: "Refrigerante lata", preco: 6, quantidade: 1 }
         ]
     },
     {
-        numero: 13, mesa: 5, horario: "14:32", status: "Entregue", obs: "",
+        id: 3, numero: 3, cliente: "Carlos", mesa: "3", status: "Em Preparo",
+        observacoes: "Sem cebola", data: horarioDeHoje(14, 36),
         itens: [
-            { nome: "Pastel Misto", preco: 12, qtd: 2 },
-            { nome: "Água", preco: 4, qtd: 1 }
+            { id: "1", nome: "Pastel de carne", preco: 10, quantidade: 2 },
+            { id: "4", nome: "Refrigerante lata", preco: 6, quantidade: 1 }
         ]
     },
     {
-        numero: 12, mesa: 2, horario: "14:30", status: "Entregue", obs: "",
+        id: 4, numero: 4, cliente: "Beatriz", mesa: "1", status: "Pendente",
+        observacoes: "", data: horarioDeHoje(14, 40),
         itens: [
-            { nome: "Pastel de Queijo", preco: 12, qtd: 1 },
-            { nome: "Suco de Laranja", preco: 8, qtd: 1 }
-        ]
-    },
-    {
-        numero: 11, mesa: 4, horario: "14:28", status: "Pronto", obs: "Bem passado",
-        itens: [
-            { nome: "Pastel de Frango", preco: 12, qtd: 1 },
-            { nome: "Refrigerante", preco: 6, qtd: 1 }
+            { id: "2", nome: "Pastel de queijo", preco: 10, quantidade: 2 }
         ]
     }
 ];
 
-// guarda o numero do pedido que esta aberto
-let pedidoAberto = null;
 
+// ========================================
+// BUSCAR E SALVAR PEDIDOS
+// ========================================
 
-// ===== TROCAR DE TELA =====
-function mostrarTela(nome) {
-    // esconde todas as telas
-    let telas = document.querySelectorAll(".tela");
-    for (let i = 0; i < telas.length; i++) {
-        telas[i].style.display = "none";
+function obterPedidos() {
+    const dados = localStorage.getItem(CHAVE_PEDIDOS);
+
+    // Primeira vez: salva os pedidos de exemplo.
+    if (dados === null) {
+        gravarPedidos(pedidosIniciais);
+        return pedidosIniciais;
     }
 
-    // tira o destaque de todos os botoes do menu
-    let botoes = document.querySelectorAll(".item-menu");
-    for (let i = 0; i < botoes.length; i++) {
-        botoes[i].classList.remove("ativo");
+    let pedidos = [];
+    try {
+        pedidos = JSON.parse(dados);
+        if (!Array.isArray(pedidos)) {
+            pedidos = [];
+        }
+    } catch (erro) {
+        console.error("Erro ao carregar pedidos:", erro);
+        return [];
     }
 
-    // mostra a tela escolhida e destaca o botao
-    document.getElementById("tela-" + nome).style.display = "block";
-    document.getElementById("btn-" + nome).classList.add("ativo");
-
-    if (nome == "inicio") {
-        atualizarInicio();
+    // Pedidos que vieram do Novo Pedido ainda não têm número curto.
+    // Damos um número em sequência (1, 2, 3...) e salvamos.
+    let maiorNumero = 0;
+    for (let i = 0; i < pedidos.length; i++) {
+        if (pedidos[i].numero > maiorNumero) {
+            maiorNumero = pedidos[i].numero;
+        }
     }
+
+    let mudou = false;
+    for (let i = 0; i < pedidos.length; i++) {
+        if (!pedidos[i].numero) {
+            maiorNumero++;
+            pedidos[i].numero = maiorNumero;
+            mudou = true;
+        }
+    }
+
+    if (mudou) {
+        gravarPedidos(pedidos);
+    }
+
+    return pedidos;
 }
 
-
-// ===== FUNCOES DE AJUDA =====
-function formatarPreco(valor) {
-    return "R$ " + valor.toFixed(2).replace(".", ",");
+function gravarPedidos(pedidos) {
+    localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(pedidos));
 }
 
-function calcularTotal(pedido) {
-    let total = 0;
-    for (let i = 0; i < pedido.itens.length; i++) {
-        total = total + pedido.itens[i].preco * pedido.itens[i].qtd;
-    }
-    return total;
-}
-
-function buscarPedido(numero) {
+function buscarPedido(pedidos, numero) {
     for (let i = 0; i < pedidos.length; i++) {
         if (pedidos[i].numero == numero) {
             return pedidos[i];
@@ -87,102 +131,179 @@ function buscarPedido(numero) {
     return null;
 }
 
-// "Em Preparo" vira "Em-Preparo" para usar como classe no CSS
+
+// ========================================
+// FUNÇÕES DE AJUDA
+// ========================================
+
+// Evita que um texto digitado (ex: "<b>") quebre o HTML da página.
+function escaparHtml(texto) {
+    return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+// 7 vira "#007"
+function formatarNumero(numero) {
+    return "#" + String(numero).padStart(3, "0");
+}
+
+// Pega só a hora do pedido, ex: "14:36"
+function formatarHorario(pedido) {
+    if (!pedido.data) {
+        return "";
+    }
+    return new Date(pedido.data).toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function calcularTotal(pedido) {
+    let total = 0;
+    for (let i = 0; i < pedido.itens.length; i++) {
+        total += Number(pedido.itens[i].preco) * pedido.itens[i].quantidade;
+    }
+    return total;
+}
+
+// "Em Preparo" vira "status-em-preparo" para usar como classe no CSS
 function classeStatus(status) {
-    return status.replace(" ", "-");
+    return "status-" + status.toLowerCase().replace(/ /g, "-");
+}
+
+function etiquetaStatus(status) {
+    return '<span class="status ' + classeStatus(status) + '">' + escaparHtml(status) + '</span>';
 }
 
 
-// ===== MOSTRAR A LISTA DE PEDIDOS =====
+// ========================================
+// MOSTRAR A LISTA DE PEDIDOS
+// ========================================
+
 function mostrarPedidos() {
-    let filtro = document.getElementById("filtro").value;
-    let lista = document.getElementById("lista-pedidos");
-    lista.innerHTML = "";
+    const filtro = filtroStatus.value;
+    const pedidos = obterPedidos();
+
+    // Mais recentes primeiro
+    pedidos.sort(function (a, b) {
+        return b.numero - a.numero;
+    });
+
+    let html = "";
 
     for (let i = 0; i < pedidos.length; i++) {
-        let p = pedidos[i];
+        const p = pedidos[i];
 
-        // se tiver filtro e o status for diferente, pula
+        // Se tiver filtro e o status for diferente, pula
         if (filtro != "Todos" && p.status != filtro) {
             continue;
         }
 
-        // monta o texto dos itens
+        // Monta o texto dos itens
         let textoItens = "";
         for (let j = 0; j < p.itens.length; j++) {
-            textoItens += p.itens[j].nome + " (" + p.itens[j].qtd + "x)<br>";
+            textoItens += p.itens[j].quantidade + "x " + escaparHtml(p.itens[j].nome) + "<br>";
         }
 
-        let selecionado = "";
+        let classeSelecionado = "";
         if (p.numero == pedidoAberto) {
-            selecionado = "selecionado";
+            classeSelecionado = " selecionado";
         }
 
-        lista.innerHTML +=
-            '<div class="pedido ' + selecionado + '" onclick="abrirPedido(' + p.numero + ')">' +
-                '<div><b>#0' + p.numero + '</b><br>Mesa ' + p.mesa + '<br>' + p.horario + '</div>' +
-                '<div>' + textoItens + '</div>' +
-                '<span class="status ' + classeStatus(p.status) + '">' + p.status + '</span>' +
+        html +=
+            '<div class="pedido-card' + classeSelecionado + '" onclick="abrirPedido(' + p.numero + ')">' +
+                '<div class="pedido-info">' +
+                    '<strong>' + formatarNumero(p.numero) + '</strong>' +
+                    'Mesa ' + escaparHtml(p.mesa) + '<br>' +
+                    formatarHorario(p) +
+                '</div>' +
+                '<div class="pedido-itens">' + textoItens + '</div>' +
+                etiquetaStatus(p.status) +
             '</div>';
     }
 
-    if (lista.innerHTML == "") {
-        lista.innerHTML = "<p>Nenhum pedido encontrado.</p>";
+    if (html == "") {
+        html = '<p class="lista-vazia">Nenhum pedido encontrado.</p>';
     }
+
+    listaPedidos.innerHTML = html;
 }
 
 
-// ===== MOSTRAR OS DETALHES DE UM PEDIDO =====
-function abrirPedido(numero) {
-    pedidoAberto = numero;
-    let p = buscarPedido(numero);
-    let detalhe = document.getElementById("detalhe-pedido");
+// ========================================
+// MOSTRAR OS DETALHES DE UM PEDIDO
+// ========================================
 
-    // se o pedido nao existe mais (foi cancelado)
+function abrirPedido(numero) {
+    const p = buscarPedido(obterPedidos(), numero);
+
+    // Se o pedido não existe mais (foi cancelado)
     if (p == null) {
-        detalhe.innerHTML = '<p class="vazio">Clique em um pedido para ver os detalhes.</p>';
+        pedidoAberto = null;
+        detalhePedido.innerHTML = '<p class="detalhe-vazio">Clique em um pedido para ver os detalhes.</p>';
         mostrarPedidos();
         return;
     }
 
-    // monta os itens
+    pedidoAberto = numero;
+
+    // Monta os itens
     let htmlItens = "";
     for (let i = 0; i < p.itens.length; i++) {
         htmlItens +=
-            '<div class="item">' +
-                '<span>🥟 ' + p.itens[i].nome + '</span>' +
-                '<span>' + formatarPreco(p.itens[i].preco) + ' <b>' + p.itens[i].qtd + 'x</b></span>' +
+            '<div class="detalhe-item">' +
+                '<span>' + p.itens[i].quantidade + 'x ' + escaparHtml(p.itens[i].nome) + '</span>' +
+                '<span>' + moeda(Number(p.itens[i].preco) * p.itens[i].quantidade) + '</span>' +
             '</div>';
     }
 
-    // observacao
-    let obs = p.obs;
-    if (obs == "") {
-        obs = "Nenhuma";
+    // Observação
+    let obs = "Nenhuma";
+    if (p.observacoes) {
+        obs = escaparHtml(p.observacoes);
     }
 
-    // o botao principal muda conforme o status
+    // Cliente (só aparece se foi preenchido)
+    let cliente = "";
+    if (p.cliente) {
+        cliente = escaparHtml(p.cliente) + " • ";
+    }
+
+    // O botão principal muda conforme o status (pedido entregue não tem)
     let botaoPrincipal = "";
-    if (p.status == "Em Preparo") {
-        botaoPrincipal = '<button class="btn-principal" onclick="mudarStatus(\'Pronto\')">✔ Marcar como Pronto</button>';
-    } else if (p.status == "Pronto") {
-        botaoPrincipal = '<button class="btn-principal" onclick="mudarStatus(\'Entregue\')">✔ Marcar como Entregue</button>';
+    if (PROXIMO_STATUS[p.status]) {
+        botaoPrincipal =
+            '<button type="button" class="botao-principal" onclick="avancarStatus()">' +
+                TEXTO_BOTAO[p.status] +
+            '</button>';
     }
 
-    detalhe.innerHTML =
+    detalhePedido.innerHTML =
         '<div class="detalhe-topo">' +
-            '<div><h2>Pedido #0' + p.numero + '</h2><small>Mesa ' + p.mesa + ' • ' + p.horario + '</small></div>' +
-            '<span class="status ' + classeStatus(p.status) + '">' + p.status + '</span>' +
+            '<div>' +
+                '<h2>Pedido ' + formatarNumero(p.numero) + '</h2>' +
+                '<small>' + cliente + 'Mesa ' + escaparHtml(p.mesa) + ' • ' + formatarHorario(p) + '</small>' +
+            '</div>' +
+            etiquetaStatus(p.status) +
         '</div>' +
         '<div class="detalhe-corpo">' +
-            '<b>Itens do Pedido</b>' +
-            htmlItens +
-            '<div class="total">Total: <span>' + formatarPreco(calcularTotal(p)) + '</span></div>' +
-            '<div class="obs"><b>Observações:</b><br>' + obs + '</div>' +
-            '<div class="botoes">' +
-                '<button onclick="cancelarPedido()">🗑 Cancelar Pedido</button>' +
-                '<button onclick="solicitarAlteracao()">✏ Solicitar Alteração</button>' +
+            '<span class="detalhe-titulo">Itens do Pedido</span>' +
+            '<div class="detalhe-itens">' + htmlItens + '</div>' +
+            '<div class="detalhe-total">' +
+                '<span>Total:</span>' +
+                '<strong>' + moeda(calcularTotal(p)) + '</strong>' +
+            '</div>' +
+            '<div class="detalhe-obs"><b>Observações:</b><br>' + obs + '</div>' +
+            '<div class="detalhe-botoes">' +
                 botaoPrincipal +
+                '<div class="detalhe-botoes-linha">' +
+                    '<button type="button" class="botao-secundario" onclick="solicitarAlteracao()">✏ Alterar Obs.</button>' +
+                    '<button type="button" class="botao-perigo" onclick="cancelarPedido()">🗑 Cancelar</button>' +
+                '</div>' +
             '</div>' +
         '</div>';
 
@@ -190,60 +311,66 @@ function abrirPedido(numero) {
 }
 
 
-// ===== BOTOES DO DETALHE =====
-function mudarStatus(novoStatus) {
-    let p = buscarPedido(pedidoAberto);
-    p.status = novoStatus;
+// ========================================
+// BOTÕES DO DETALHE
+// ========================================
+
+function avancarStatus() {
+    const pedidos = obterPedidos();
+    const p = buscarPedido(pedidos, pedidoAberto);
+    if (p == null) return;
+
+    p.status = PROXIMO_STATUS[p.status];
+    gravarPedidos(pedidos);
     abrirPedido(p.numero);
 }
 
 function cancelarPedido() {
-    let confirmar = confirm("Deseja cancelar o pedido #0" + pedidoAberto + "?");
-    if (confirmar) {
-        // cria uma nova lista sem o pedido cancelado
-        let novaLista = [];
-        for (let i = 0; i < pedidos.length; i++) {
-            if (pedidos[i].numero != pedidoAberto) {
-                novaLista.push(pedidos[i]);
-            }
+    const confirmar = confirm("Deseja cancelar o pedido " + formatarNumero(pedidoAberto) + "?");
+    if (!confirmar) return;
+
+    // Cria uma nova lista sem o pedido cancelado
+    const pedidos = obterPedidos();
+    const novaLista = [];
+    for (let i = 0; i < pedidos.length; i++) {
+        if (pedidos[i].numero != pedidoAberto) {
+            novaLista.push(pedidos[i]);
         }
-        pedidos = novaLista;
-        abrirPedido(pedidoAberto);
     }
+    gravarPedidos(novaLista);
+    abrirPedido(pedidoAberto);
 }
 
 function solicitarAlteracao() {
-    let p = buscarPedido(pedidoAberto);
-    let texto = prompt("Digite a nova observação:", p.obs);
+    const pedidos = obterPedidos();
+    const p = buscarPedido(pedidos, pedidoAberto);
+    if (p == null) return;
+
+    const texto = prompt("Digite a nova observação:", p.observacoes || "");
     if (texto != null) {
-        p.obs = texto;
+        p.observacoes = texto.trim();
+        gravarPedidos(pedidos);
         abrirPedido(p.numero);
     }
 }
 
 
-// ===== TELA INICIO =====
-function atualizarInicio() {
-    let preparo = 0;
-    let pronto = 0;
-    let entregue = 0;
+// ========================================
+// QUANDO A PÁGINA ABRE
+// ========================================
 
-    for (let i = 0; i < pedidos.length; i++) {
-        if (pedidos[i].status == "Em Preparo") preparo++;
-        if (pedidos[i].status == "Pronto") pronto++;
-        if (pedidos[i].status == "Entregue") entregue++;
+filtroStatus.addEventListener("change", mostrarPedidos);
+
+// Se um pedido novo for enviado em outra aba (tela Novo Pedido),
+// a lista da cozinha se atualiza sozinha.
+window.addEventListener("storage", function (evento) {
+    if (evento.key == CHAVE_PEDIDOS) {
+        if (pedidoAberto != null) {
+            abrirPedido(pedidoAberto);
+        } else {
+            mostrarPedidos();
+        }
     }
+});
 
-    document.getElementById("total-preparo").innerText = preparo;
-    document.getElementById("total-pronto").innerText = pronto;
-    document.getElementById("total-entregue").innerText = entregue;
-}
-
-function sair() {
-    alert("Até logo, Marli!");
-}
-
-
-// ===== QUANDO A PAGINA ABRE =====
-mostrarTela("cozinha");
 mostrarPedidos();
