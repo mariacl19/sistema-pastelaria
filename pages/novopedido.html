@@ -1,1 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo Pedido | Pastelaria da Marli</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img
+                    src="../img/Login.png"
+                    alt="Logo da Pastelaria da Marli"
+                    class="logo"
+                >
+            </div>
+
+            <nav class="menu">
+                <a href="inicio.html">Início</a>
+                <a href="novopedido.html" class="ativo">Novo Pedido</a>
+                <a href="cozinha.html">Pedidos da Cozinha</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="login.html" id="sair">Sair</a>
+            </nav>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main layout-pedido">
+
+            <!-- COLUNA ESQUERDA: BUSCA E CATÁLOGO -->
+            <section class="coluna-catalogo">
+                <header class="topo">
+                    <h1>Novo Pedido</h1>
+                </header>
+
+                <div class="barra-busca">
+                    <input 
+                        type="text" 
+                        id="campo-busca" 
+                        placeholder="Buscar produto..."
+                    >
+                    <button type="button" id="limpar-busca" title="Limpar busca">✕</button>
+                </div>
+
+                <!-- GRADE DE PRODUTOS -->
+                <div class="grade-produtos" id="grade-produtos-pedido">
+                    <!-- Preenchido via JS -->
+                </div>
+            </section>
+
+            <!-- COLUNA DIREITA: RESUMO DO PEDIDO -->
+            <aside class="painel-pedido">
+                <form id="form-pedido">
+                    
+                    <div class="dados-cliente">
+                        <div class="campo">
+                            <label for="nome-cliente">Cliente</label>
+                            <input type="text" id="nome-cliente" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="numero-mesa">Mesa</label>
+                            <input type="text" id="numero-mesa" required>
+                        </div>
+                    </div>
+
+                    <!-- LISTA DE ITENS SELECIONADOS -->
+                    <div class="lista-itens-pedido" id="lista-itens">
+                        <p class="aviso-vazio">Nenhum item adicionado.</p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="observacoes">Observações (opcional)</label>
+                        <input 
+                            type="text" 
+                            id="observacoes" 
+                            placeholder="Ex: Sem cebola..."
+                        >
+                    </div>
+
+                    <div class="rodape-pedido">
+                        <div class="linha-total">
+                            <span>Total:</span>
+                            <strong id="valor-total">R$ 0,00</strong>
+                        </div>
+
+                        <button type="submit" class="botao-enviar">
+                            Enviar Pedido
+                        </button>
+                    </div>
+
+                </form>
+            </aside>
+
+        </main>
+
+    </div>
+
+    <!-- Importe aqui o seu arquivo JS global caso obterProdutos/moeda fiquem nele -->
+    <script src="../js/dados.js"></script>
+    <script src="../js/menu.js"></script>
+    <script src="../js/novopedido.js"></script>
+</body>
+
+</html>
 
