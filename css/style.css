@@ -621,3 +621,707 @@ body {
     background-color: #d97324;
 }
 
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f2;
+    color: #333;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background-color: #4b2424;
+    padding: 25px 15px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.08);
+}
+
+.brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e97925;
+}
+
+/* LINKS DO MENU */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #ffffff;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background-color: #fff0e3;
+    color: #e97925;
+}
+
+.menu a.ativo {
+    background-color: #e97925;
+    color: white;
+    font-weight: bold;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.topo h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.topo p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* BOTÃO ADICIONAR */
+
+.botao-adicionar {
+    background-color: #e97925;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-adicionar:hover {
+    background-color: #c85d12;
+}
+
+
+
+/* GRADE DE PRODUTOS */
+
+.grade-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+/* CARD DO PRODUTO */
+
+.produto-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.produto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* IMAGEM DO PRODUTO */
+
+.imagem-produto {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.produto-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.produto-card p {
+    font-size: 16px;
+    color: #e97925;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* BOTÕES DO CARD */
+
+.produto-acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.produto-acoes button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.produto-acoes button:hover {
+    background: transparent;
+    transform: scale(1.15);
+}
+
+/* JANELA DE CADASTRO */
+
+.dialogo {
+    width: 90%;
+    max-width: 480px;
+    border: none;
+    border-radius: 12px;
+    padding: 25px;
+    margin: auto;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.dialogo::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.dialogo-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.dialogo-cabecalho h2 {
+    font-size: 21px;
+    color: #333;
+}
+
+.botao-fechar {
+    background: none;
+    border: none;
+    font-size: 19px;
+    cursor: pointer;
+    color: #777;
+}
+
+/* CAMPOS DO FORMULÁRIO */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo input:focus {
+    border-color: #e97925;
+}
+
+.campo small {
+    margin-top: 7px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* BOTÕES DO FORMULÁRIO */
+
+.botoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.botoes-formulario button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botao-cancelar {
+    background-color: #eee;
+    color: #555;
+}
+
+.botao-salvar {
+    background-color: #e97925;
+    color: white;
+}
+
+.botao-salvar:hover {
+    background-color: #c85d12;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .topo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .botao-adicionar {
+        width: 100%;
+    }
+
+    .grade-produtos {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+}
+
+/* =========================================
+   ESTILOS DA PÁGINA NOVO PEDIDO
+========================================= */
+
+/* Divide a área principal em duas colunas: Catálogo (esquerda) e Pedido (direita) */
+.layout-pedido {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.coluna-catalogo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Barra de busca arredondada com borda laranja */
+.barra-busca {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 2px solid #f5b971;
+    border-radius: 12px;
+    padding: 8px 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.barra-busca input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    background: transparent;
+    color: #333;
+}
+
+.barra-busca button {
+    background: none;
+    border: none;
+    color: #8c6d53;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+/* Ajustes nos cards da grade de pedidos */
+#grade-produtos-pedido {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.card-pedido {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card-pedido .imagem-produto {
+    width: 100%;
+    height: 130px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.card-info {
+    padding-right: 42px; /* Espaço para o botão + não cobrir o texto */
+}
+
+.card-info h3 {
+    font-size: 15px;
+    margin: 0 0 4px 0;
+    color: #1f1f1f;
+}
+
+.card-info p {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+/* Botão circular laranja "+" no canto inferior direito do card */
+.botao-mais {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #eb8433;
+    color: #ffffff;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(235, 132, 51, 0.35);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.botao-mais:hover {
+    background-color: #d97324;
+    transform: scale(1.06);
+}
+
+/* =========================================
+   PAINEL LATERAL DIREITO (RESUMO DO PEDIDO)
+========================================= */
+.painel-pedido {
+    width: 360px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 24px;
+}
+
+#form-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Campos Cliente e Mesa lado a lado */
+.dados-cliente {
+    display: flex;
+    gap: 16px;
+}
+
+.dados-cliente .campo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dados-cliente label,
+#form-pedido > .campo label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #1f1f1f;
+}
+
+.dados-cliente input {
+    width: 100%;
+    height: 38px;
+    border-radius: 20px;
+    border: 1px solid #dcdcdc;
+    padding: 0 14px;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.dados-cliente input:focus,
+#observacoes:focus {
+    border-color: #eb8433;
+}
+
+/* Lista de itens adicionados ao pedido */
+.lista-itens-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+.aviso-vazio {
+    color: #888;
+    font-size: 14px;
+    text-align: center;
+    padding: 16px 0;
+}
+
+.item-selecionado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f3e9e4;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2b1d16;
+}
+
+.item-selecionado span:first-child {
+    flex: 1;
+}
+
+.item-selecionado span:nth-child(2) {
+    margin-right: 12px;
+}
+
+.botao-remover-item {
+    background-color: #c93b2b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.botao-remover-item:hover {
+    background-color: #a82e20;
+}
+
+/* Campo de Observações */
+#form-pedido > .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#observacoes {
+    width: 100%;
+    height: 38px;
+    border-radius: 20px;
+    border: 1px solid #dcdcdc;
+    padding: 0 14px;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Total e botão Enviar Pedido */
+.rodape-pedido {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.linha-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.linha-total span {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.linha-total strong {
+    font-size: 24px;
+    font-weight: 800;
+    color: #eb8433;
+}
+
+.botao-enviar {
+    width: 100%;
+    padding: 14px;
+    background-color: #eb8433;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(235, 132, 51, 0.35);
+    transition: background-color 0.2s ease;
+}
+
+.botao-enviar:hover {
+    background-color: #d97324;
+}
+
+
+/* RESPONSIVIDADE - TELA NOVO PEDIDO */
+
+/* TABLETS E TELAS MENORES */
+@media (max-width: 1000px) {
+
+    .layout-pedido {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .coluna-catalogo {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .painel-pedido {
+        width: 100%;
+        position: static;
+        flex-shrink: 1;
+    }
+
+    #grade-produtos-pedido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+
+    .layout-pedido {
+        gap: 20px;
+    }
+
+    #grade-produtos-pedido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card-pedido {
+        padding: 10px;
+    }
+
+    .card-pedido .imagem-produto {
+        height: 110px;
+    }
+
+    .painel-pedido {
+        padding: 18px;
+    }
+
+    .dados-cliente {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .dados-cliente .campo {
+        width: 100%;
+    }
+
+    .barra-busca {
+        width: 100%;
+    }
+
+    .botao-enviar {
+        width: 100%;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+
+    #grade-produtos-pedido {
+        grid-template-columns: 1fr;
+    }
+
+    .card-pedido .imagem-produto {
+        height: 160px;
+    }
+}
+
+
