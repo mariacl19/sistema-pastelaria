@@ -33,7 +33,6 @@ O protótipo conta com as seguintes funcionalidades:
 - **Pedidos da Cozinha:** acompanhamento dos pedidos.
 - **Produtos:** cadastro, edição, exclusão e pesquisa de produtos.
 - **Imagens dos produtos:** possibilidade de selecionar e exibir imagens.
-- **Geração de PDF:** funcionalidade para gerar documentos com os produtos cadastrados.
 
 ## Como executar o projeto
 
